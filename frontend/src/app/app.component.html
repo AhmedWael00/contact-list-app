@@ -1,0 +1,45 @@
+<div
+  style="
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 800px;
+    margin: 50px auto;
+    text-align: center;
+  "
+>
+  <h1 style="color: #2c3e50">📞 My Contact List</h1>
+  <p style="color: #7f8c8d">Simple MEAN Stack App</p>
+  <hr style="margin-bottom: 30px" />
+
+  <div *ngIf="contacts.length === 0" style="color: #e74c3c; font-weight: bold">
+    Loading contacts or Server is down...
+  </div>
+
+  <table
+    *ngIf="contacts.length > 0"
+    style="
+      width: 100%;
+      border-collapse: collapse;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    "
+  >
+    <thead>
+      <tr style="background-color: #3498db; color: white">
+        <th style="padding: 15px">Name</th>
+        <th style="padding: 15px">Email</th>
+        <th style="padding: 15px">Phone</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr
+        *ngFor="let contact of contacts"
+        style="border-bottom: 1px solid #ddd; text-align: center"
+      >
+        <td style="padding: 12px">{{ contact.name }}</td>
+        <td style="padding: 12px">{{ contact.email }}</td>
+        <td style="padding: 12px; color: #27ae60; font-weight: bold">
+          {{ contact.phone }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
